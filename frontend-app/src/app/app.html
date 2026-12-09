@@ -1,0 +1,154 @@
+<main class="shell">
+  <header>
+    <div>
+      <div class="eyebrow">FINTECH · CREDIT MONITORING</div>
+      <h1>Loan Risk Early Warning</h1>
+      <p>Identify repayment stress before the next EMI is missed.</p>
+    </div>
+    <button class="ghost" *ngIf="token" (click)="logout()">Sign out</button>
+  </header>
+
+  <section class="login panel" *ngIf="!token">
+    <h2>Analyst demo login</h2>
+    <p>Use the demo credentials to explore the dashboard.</p>
+    <label>Email<input [(ngModel)]="email" /></label
+    ><label>Password<input type="password" [(ngModel)]="password" /></label>
+    <button (click)="login()">Sign in</button>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <ng-container *ngIf="token">
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <!-- Analyst Dashboard -->
+    <ng-container *ngIf="role === 'analyst'">
+      <section class="stats" *ngIf="summary">
+        <article class="panel">
+          <span>Total assigned</span><strong>{{ summary.total }}</strong>
+        </article>
+        <article class="panel">
+          <span>Critical</span><strong class="red">{{ summary.critical }}</strong>
+        </article>
+        <article class="panel">
+          <span>High risk</span><strong class="orange">{{ summary.highRisk }}</strong>
+        </article>
+        <article class="panel">
+          <span>Watchlist</span><strong class="amber">{{ summary.watchlist }}</strong>
+        </article>
+        <article class="panel">
+          <span>Low</span><strong class="green">{{ summary.low }}</strong>
+        </article>
+      </section>
+      <section class="layout">
+        <article class="panel list">
+          <div class="toolbar">
+            <div>
+              <h2>Borrowers</h2>
+              <p>Sorted by highest risk score</p>
+            </div>
+            <input class="search" placeholder="Search ID or name" [(ngModel)]="search" />
+          </div>
+          <div class="filters">
+            <button *ngFor="let f of filters" [class.selected]="filter === f" (click)="filter = f">
+              {{ f }}
+            </button>
+          </div>
+          <div
+            class="borrower"
+            *ngFor="let b of filtered()"
+            (click)="select(b)"
+            [class.active]="selected?.id === b.id"
+          >
+            <div>
+              <b>{{ b.id }}</b
+              ><span>{{ b.name }}</span>
+            </div>
+            <div class="right">
+              <b>{{ b.risk.score ?? 'N/A' }}</b
+              ><span class="pill" [ngClass]="classFor(b.risk.category)">{{ b.risk.category }}</span>
+            </div>
+          </div>
+          <p *ngIf="filtered().length === 0" class="muted">No borrowers match this filter.</p>
+        </article>
+        <article class="panel detail" *ngIf="selected">
+          <div class="detail-head">
+            <div>
+              <span class="eyebrow">BORROWER PROFILE</span>
+              <h2>{{ selected.id }}</h2>
+              <p>{{ selected.name }}</p>
+            </div>
+            <span class="pill" [ngClass]="classFor(selected.risk.category)">{{
+              selected.risk.category
+            }}</span>
+          </div>
+          <div class="metrics">
+            <div>
+              <span>Monthly EMI</span
+              ><b>{{ selected.emiAmount | currency: 'INR' : 'symbol' : '1.0-0' }}</b>
+            </div>
+            <div>
+              <span>Outstanding</span
+              ><b>{{ selected.outstandingBalance | currency: 'INR' : 'symbol' : '1.0-0' }}</b>
+            </div>
+            <div>
+              <span>Next due</span><b>{{ selected.nextDueDate }}</b>
+            </div>
+          </div>
+          <div class="score" *ngIf="selected.risk.score !== null">
+            <strong>{{ selected.risk.score }}<small>/100</small></strong
+            ><span>Heuristic risk score</span>
+          </div>
+          <h3>Why was this borrower flagged?</h3>
+          <ul>
+            <li *ngFor="let s of selected.risk.signals">{{ s }}</li>
+          </ul>
+          <h3>Recommended action</h3>
+          <p>{{ selected.risk.recommendedAction }}</p>
+          <div class="actions">
+            <button (click)="loadExplanation()">Generate AI explanation</button
+            ><button class="ghost" (click)="simulate()">What if next EMI is missed?</button>
+          </div>
+          <div class="ai" *ngIf="explanation">
+            <b>Explanation · {{ explanation.source }}</b>
+            <p>{{ explanation.explanation }}</p>
+            <small>{{ explanation.recommendedAction }}</small>
+          </div>
+          <div class="ai" *ngIf="simulation">
+            <b>Scenario simulation</b>
+            <p>
+              Before: {{ simulation.before.score }} ({{ simulation.before.category }}) → After:
+              {{ simulation.after.score }} ({{ simulation.after.category }})
+            </p>
+            <small>{{ simulation.message }}</small>
+          </div>
+        </article>
+        <article class="panel detail empty" *ngIf="!selected">
+          <h2>Select a borrower</h2>
+          <p>Choose a borrower to inspect risk signals and actions.</p>
+        </article>
+      </section>
+    </ng-container>
+
+    <!-- Borrower Dashboard -->
+    <section class="panel" *ngIf="role === 'borrower' && borrower">
+      <h2>My Loan Dashboard</h2>
+
+      <h3>{{ borrower.name }}</h3>
+      <p>Borrower ID: {{ borrower.id }}</p>
+
+      <p>Risk Category: {{ borrower.risk.category }}</p>
+      <p>Risk Score: {{ borrower.risk.score ?? 'Unavailable' }}</p>
+
+      <h3>Why was I flagged?</h3>
+      <ul>
+        <li *ngFor="let signal of borrower.risk.signals">
+          {{ signal }}
+        </li>
+      </ul>
+
+      <h3>Recommended Action</h3>
+      <p>{{ borrower.risk.recommendedAction }}</p>
+    </section>
+
+    <footer>Demo data only</footer>
+  </ng-container>
+</main>

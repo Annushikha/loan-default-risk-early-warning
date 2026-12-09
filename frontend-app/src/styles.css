@@ -1,0 +1,299 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #182230;
+  font-family: Inter, Arial, sans-serif;
+}
+.shell {
+  max-width: 1440px;
+  margin: auto;
+  padding: 32px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+h1 {
+  font-size: 30px;
+  margin: 6px 0;
+}
+h2 {
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+h3 {
+  font-size: 14px;
+  margin: 24px 0 10px;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: #64748b;
+  font-weight: 800;
+}
+header p,
+.toolbar p,
+.detail-head p {
+  margin: 4px 0;
+  color: #64748b;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px #172b4d08;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.stats article span,
+.metrics span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+}
+.stats strong {
+  display: block;
+  font-size: 29px;
+  margin-top: 8px;
+}
+.red {
+  color: #b42318;
+}
+.orange {
+  color: #c2410c;
+}
+.amber {
+  color: #a16207;
+}
+.green {
+  color: #15803d;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.9fr) minmax(440px, 1.3fr);
+  gap: 16px;
+}
+.toolbar,
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.search,
+input {
+  border: 1px solid #d8e0ea;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.filters button,
+.ghost {
+  background: #fff;
+  color: #344054;
+  border: 1px solid #d8e0ea;
+}
+.filters button.selected {
+  background: #172b4d;
+  color: #fff;
+  border-color: #172b4d;
+}
+.borrower {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 10px;
+  border-top: 1px solid #edf0f4;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.borrower:hover,
+.borrower.active {
+  background: #f4f7fb;
+}
+.borrower span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+.right {
+  text-align: right;
+}
+.pill {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.critical,
+.high {
+  background: #fee4e2;
+  color: #b42318;
+}
+.watch {
+  background: #fff1cc;
+  color: #92400e;
+}
+.low {
+  background: #dcfae6;
+  color: #067647;
+}
+.unknown {
+  background: #eef2f6;
+  color: #475467;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: #f7f9fc;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 22px 0;
+}
+.metrics b {
+  display: block;
+  margin-top: 7px;
+  font-size: 14px;
+}
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+}
+.score strong {
+  font-size: 36px;
+}
+.score small {
+  font-size: 15px;
+  color: #98a2b3;
+}
+.score span,
+.muted,
+footer {
+  color: #667085;
+  font-size: 12px;
+}
+.detail li {
+  margin: 8px 0;
+  color: #475467;
+  font-size: 14px;
+}
+.detail > p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+button {
+  background: #2457d6;
+  color: white;
+  border: 1px solid #2457d6;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.96);
+}
+.ai {
+  background: #f0f6ff;
+  border: 1px solid #d7e6ff;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ai p {
+  margin: 8px 0;
+}
+.ai small {
+  color: #475467;
+}
+.login {
+  max-width: 420px;
+  margin: 60px auto;
+}
+.login label {
+  display: block;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.login input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.login button {
+  width: 100%;
+  margin: 8px 0;
+}
+.error {
+  color: #b42318;
+  margin: 12px 0;
+}
+.empty {
+  min-height: 260px;
+}
+footer {
+  padding: 22px 2px;
+}
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .shell {
+    padding: 18px;
+  }
+}
+@media (max-width: 520px) {
+  header {
+    align-items: flex-start;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .search {
+    width: 100%;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .actions button {
+    width: 100%;
+  }
+}
