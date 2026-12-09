@@ -1,4 +1,4 @@
-# Loan Default Risk Early Warning System Fintech Lending AI
+# Loan Default Risk Early Warning System
 
 A SSE - Loan Default Risk Early Warning System using Angular + Node + Express + mock JSON data + Claude API.
 
