@@ -104,7 +104,7 @@ All identities and financial records are fictional. The default shared demo pass
 The demo provides separate entry points for analyst and borrower sign-in. Capture each page before signing in:
 
 - Analyst login: `docs/screenshots/01-analyst-login.png`
-- Borrower login: `docs/screenshots/02-borrower-login.png`
+- Borrower login: `docs/screenshots/06-borrower-login.png`
 
 Use only fictional demo credentials in screenshots. Never include real passwords, API keys, JWTs or customer information.
 
@@ -136,10 +136,8 @@ Capture all screenshots from the running local application and save them in `doc
 | `03-borrower-risk-detail.png`  | Selected borrower, score, signals and recommended action             |
 | `04-ai-explanation.png`        | Explanation and its source label (`claude` or `rule-based-fallback`) |
 | `05-missed-emi-simulation.png` | Non-persistent before/after missed-EMI scenario                      |
-
-|
-| `06-borrower-login.png` | Borrower sign-in page |
-| `07-borrower-self-view.png` | Borrower-only dashboard |
+| `06-borrower-login.png`        | Borrower sign-in page                                                |
+| `07-borrower-self-view.png`    | Borrower-only dashboard                                              |
 
 The screenshot instructions and directory layout are in [`docs/screenshots/README.md`](docs/screenshots/README.md). Screenshots are not included until they have been captured from the real application; do not add placeholders or fabricated UI images.
 

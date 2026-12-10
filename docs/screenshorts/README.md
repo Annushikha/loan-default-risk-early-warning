@@ -34,7 +34,7 @@ Capture the analyst dashboard showing:
 
 ### 3. Borrower Risk Details
 
-**Filename:** `02-borrower-risk-detail.png`
+**Filename:** `03-borrower-risk-detail.png`
 
 Capture the borrower details page showing:
 
@@ -99,10 +99,10 @@ Ensure that information belonging to other borrowers is not visible.
 2. Start the Angular frontend application.
 3. Open the application in a browser.
 4. Capture the analyst login page.
-5. Capture the borrower login page.
-6. Log in as an analyst and capture the analyst dashboard and borrower details.
-7. Capture the AI explanation and missed EMI simulation.
-8. Log out and log in as a borrower.
+5. Log in as an analyst and capture the analyst dashboard and borrower details.
+6. Capture the AI explanation and missed EMI simulation.
+7. Log out and log in as a borrower.
+8. Capture the borrower login page.
 9. Capture the borrower dashboard.
 10. Save all screenshots in this directory using the filenames listed above.
 
@@ -113,11 +113,11 @@ docs/
 └── screenshots/
     ├── README.md
     ├── 01-analyst-login.png
-    ├── 02-borrower-login.png
-    ├── 03-analyst-portfolio.png
-    ├── 04-borrower-risk-detail.png
-    ├── 05-ai-explanation.png
-    ├── 06-missed-emi-simulation.png
+    ├── 02-analyst-portfolio.png
+    ├── 03-borrower-risk-detail.png
+    ├── 04-ai-explanation.png
+    ├── 05-missed-emi-simulation.png
+    ├── 06-borrower-login.png
     └── 07-borrower-self-view.png
 ```
 
