@@ -75,7 +75,6 @@ Capture the application showing:
 
 Capture the actual borrower sign-in page showing (where present):
 
-- Application name and branding.
 - Borrower login form.
 - Email and password fields.
 - Login button.
