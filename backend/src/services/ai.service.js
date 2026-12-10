@@ -1,5 +1,3 @@
-import Anthropic from "@anthropic-ai/sdk";
-
 export async function explainRisk(borrower, risk) {
   const fallback = {
     explanation: `${borrower.id} is classified as ${risk.category} with a heuristic score of ${risk.score ?? "unavailable"}. ${risk.signals.join(" ")}`,
@@ -7,15 +5,25 @@ export async function explainRisk(borrower, risk) {
     recommendedAction: risk.recommendedAction,
     source: "rule-based-fallback",
   };
-  if (!process.env.ANTHROPIC_API_KEY || risk.score === null) return fallback;
+  if (
+    !process.env.ANTHROPIC_API_KEY ||
+    risk.score === null ||
+    !risk.signals.length
+  )
+    return fallback;
 
   try {
-    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    const { default: Anthropic } = await import("@anthropic-ai/sdk");
+    const client = new Anthropic({
+      apiKey: process.env.ANTHROPIC_API_KEY,
+      timeout: 10000,
+      maxRetries: 0,
+    });
     const response = await client.messages.create({
       model: process.env.ANTHROPIC_MODEL || "claude-3-5-haiku-latest",
-      max_tokens: 350,
+      max_tokens: 300,
       system:
-        "You explain precomputed lending risk alerts for human analysts. Use only the supplied facts. Never infer a cause such as job loss. Do not change the score/category or make approval, rejection, or collection decisions. Return valid JSON only with keys explanation, keyReasons (array), recommendedAction. Use concise language.",
+        'Explain this precomputed lending risk assessment to a human analyst. Use ONLY the supplied risk category, score, signals and action. Do not infer causes, invent facts, add signals, or make lending/collection decisions. Return JSON only: {"explanation":string,"keyReasons":string[]}. Keep explanation concise.',
       messages: [
         {
           role: "user",
@@ -29,14 +37,25 @@ export async function explainRisk(borrower, risk) {
         },
       ],
     });
-    const raw = response.content.find((c) => c.type === "text")?.text || "";
-    const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-    const parsed = JSON.parse(cleaned);
+    const raw =
+      response.content.find((part) => part.type === "text")?.text || "";
+    const parsed = JSON.parse(
+      raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""),
+    );
+    const explanation =
+      typeof parsed.explanation === "string" ? parsed.explanation.trim() : "";
+    const keyReasons = Array.isArray(parsed.keyReasons)
+      ? parsed.keyReasons.filter(
+          (reason) =>
+            typeof reason === "string" && risk.signals.includes(reason),
+        )
+      : [];
+    // Reject empty, oversized, or ungrounded output; never let the model change the action.
+    if (!explanation || explanation.length > 700 || keyReasons.length === 0)
+      return fallback;
     return {
-      explanation: String(parsed.explanation || fallback.explanation),
-      keyReasons: Array.isArray(parsed.keyReasons)
-        ? parsed.keyReasons.map(String)
-        : fallback.keyReasons,
+      explanation,
+      keyReasons,
       recommendedAction: risk.recommendedAction,
       source: "claude",
     };

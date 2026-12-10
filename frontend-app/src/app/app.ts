@@ -60,8 +60,18 @@ export class App {
     return new HttpHeaders({ Authorization: `Bearer ${this.token}` });
   }
 
+  useDemo(email: string) {
+    this.email = email;
+    this.password = 'demo123';
+    this.error = '';
+  }
+
   login() {
     this.error = '';
+    if (!this.email.trim() || !this.password) {
+      this.error = 'Enter your demo email and password.';
+      return;
+    }
 
     this.http
       .post<any>(`${this.base}/auth/login`, {
@@ -113,13 +123,19 @@ export class App {
   }
 
   logout() {
-    sessionStorage.clear();
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('role');
+    sessionStorage.removeItem('borrowerId');
     this.token = '';
     this.role = '';
     this.borrowerId = '';
     this.borrowers = [];
     this.borrower = undefined;
     this.selected = undefined;
+    this.summary = undefined;
+    this.explanation = undefined;
+    this.simulation = undefined;
+    this.error = '';
   }
 
   filtered() {
@@ -146,7 +162,7 @@ export class App {
             : 'unknown';
   }
   loadExplanation() {
-    console.log('select');
+    this.error = '';
     if (!this.selected) return;
     this.http
       .get<any>(`${this.base}/borrowers/${this.selected.id}/explanation`, {

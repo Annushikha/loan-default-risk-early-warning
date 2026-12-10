@@ -9,10 +9,17 @@
   </header>
 
   <section class="login panel" *ngIf="!token">
-    <h2>Analyst demo login</h2>
-    <p>Use the demo credentials to explore the dashboard.</p>
-    <label>Email<input [(ngModel)]="email" /></label
-    ><label>Password<input type="password" [(ngModel)]="password" /></label>
+    <h2>Sign in to the demo</h2>
+    <p>Choose a sample identity or enter the credentials below.</p>
+    <div class="demo-accounts">
+      <button type="button" class="ghost" (click)="useDemo('analyst@test.com')">Analyst 1</button>
+      <button type="button" class="ghost" (click)="useDemo('analyst2@test.com')">Analyst 2</button>
+      <button type="button" class="ghost" (click)="useDemo('borrower@test.com')">Borrower</button>
+    </div>
+    <label>Email<input type="email" autocomplete="username" [(ngModel)]="email" /></label
+    ><label
+      >Password<input type="password" autocomplete="current-password" [(ngModel)]="password"
+    /></label>
     <button (click)="login()">Sign in</button>
     <p class="error" *ngIf="error">{{ error }}</p>
   </section>
@@ -149,6 +156,6 @@
       <p>{{ borrower.risk.recommendedAction }}</p>
     </section>
 
-    <footer>Demo data only</footer>
+    <footer>Fictional demo data · Heuristic risk indicators are not credit decisions.</footer>
   </ng-container>
 </main>
